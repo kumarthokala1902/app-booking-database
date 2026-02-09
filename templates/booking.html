@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Book Appointment - Appointment Booking{% endblock %}
+
+{% block content %}
+<div class="booking-container">
+    <div class="booking-header">
+        <h1><i class="fas fa-calendar-plus"></i> Book New Appointment</h1>
+        <div class="booking-steps">
+            <div class="step active" data-step="1">
+                <span class="step-number">1</span>
+                <span class="step-text">Service</span>
+            </div>
+            <div class="step" data-step="2">
+                <span class="step-number">2</span>
+                <span class="step-text">Date & Time</span>
+            </div>
+            <div class="step" data-step="3">
+                <span class="step-number">3</span>
+                <span class="step-text">Details</span>
+            </div>
+            <div class="step" data-step="4">
+                <span class="step-number">4</span>
+                <span class="step-text">Review</span>
+            </div>
+            <div class="step" data-step="5">
+                <span class="step-number">5</span>
+                <span class="step-text">Confirmation</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="booking-content">
+        <!-- Step 1: Service Selection -->
+        <div id="step1" class="booking-step active">
+            <h2>Select Service</h2>
+            <div class="services-list">
+                {% for service in services %}
+                <div class="service-option" data-service="{{ service.id }}">
+                    <div class="service-info">
+                        <h3>{{ service.name }}</h3>
+                        <p>{{ service.description }}</p>
+                        <span class="duration">Duration: {{ service.duration }} minutes</span>
+                    </div>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Step 2: Date & Time Selection -->
+        <div id="step2" class="booking-step">
+            <h2>Select Date & Time</h2>
+            <div class="datetime-container">
+                <div class="date-picker">
+                    <h3>Choose Date</h3>
+                    <input type="date" id="appointmentDate" min="">
+                </div>
+                <div class="time-picker">
+                    <h3>Available Time Slots</h3>
+                    <div id="timeSlots" class="time-slots"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Personal Details -->
+        <div id="step3" class="booking-step">
+            <h2>Personal Details</h2>
+            <form id="detailsForm" class="booking-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required value="{{ session.email }}">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="mobile">Mobile Number *</label>
+                    <input type="tel" id="mobile" name="mobile" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Project Description / Requirements *</label>
+                    <textarea id="description" name="description" rows="4" required placeholder="Please describe your project requirements, goals, and any specific needs..."></textarea>
+                </div>
+            </form>
+        </div>
+
+        <!-- Step 4: Review -->
+        <div id="step4" class="booking-step">
+            <h2>Review Your Booking</h2>
+            <div class="booking-summary">
+                <div class="summary-section">
+                    <h3><i class="fas fa-cog"></i> Service</h3>
+                    <p id="reviewService"></p>
+                </div>
+                <div class="summary-section">
+                    <h3><i class="fas fa-calendar"></i> Date & Time</h3>
+                    <p id="reviewDateTime"></p>
+                </div>
+                <div class="summary-section">
+                    <h3><i class="fas fa-user"></i> Contact Information</h3>
+                    <p id="reviewContact"></p>
+                </div>
+                <div class="summary-section">
+                    <h3><i class="fas fa-file-alt"></i> Description</h3>
+                    <p id="reviewDescription"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5: Confirmation -->
+        <div id="step5" class="booking-step">
+            <div class="confirmation-content">
+                <i class="fas fa-check-circle confirmation-icon"></i>
+                <h2>Booking Confirmed!</h2>
+                <div class="booking-id">
+                    <span>Booking ID:</span>
+                    <strong id="confirmationId"></strong>
+                </div>
+                <p>Your appointment has been successfully booked. You will receive a confirmation email shortly.</p>
+                <div class="confirmation-actions">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">View My Bookings</a>
+                    <a href="{{ url_for('home') }}" class="btn btn-secondary">Back to Home</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-navigation">
+            <button id="prevBtn" class="btn btn-secondary" onclick="previousStep()">
+                <i class="fas fa-arrow-left"></i> Previous
+            </button>
+            <button id="nextBtn" class="btn btn-primary" onclick="nextStep()">
+                Next <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing your booking...</p>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/booking.js') }}"></script>
+{% endblock %}

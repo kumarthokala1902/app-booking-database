@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Appointment Booking{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>Welcome back, {{ session.name }}!</h1>
+        <p>Book your next software development consultation with our expert team.</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('booking') }}" class="btn btn-primary btn-large">
+                <i class="fas fa-calendar-plus"></i> Book New Appointment
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-large">
+                <i class="fas fa-dashboard"></i> View My Bookings
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="services-section">
+    <div class="container">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-code"></i>
+                <h3>Web Development</h3>
+                <p>Full-stack web application development with modern frameworks</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-server"></i>
+                <h3>Backend API</h3>
+                <p>REST API development and microservices architecture</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-cogs"></i>
+                <h3>DevOps & CI/CD</h3>
+                <p>Deployment automation and infrastructure management</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-cloud"></i>
+                <h3>Cloud Solutions</h3>
+                <p>AWS, Azure, GCP consulting and implementation</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Mobile Development</h3>
+                <p>iOS and Android application development</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Technical Consulting</h3>
+                <p>Architecture design and technical guidance</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <i class="fas fa-users"></i>
+                <h3>500+</h3>
+                <p>Happy Clients</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-project-diagram"></i>
+                <h3>1000+</h3>
+                <p>Projects Completed</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-clock"></i>
+                <h3>24/7</h3>
+                <p>Support Available</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-star"></i>
+                <h3>5.0</h3>
+                <p>Average Rating</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
